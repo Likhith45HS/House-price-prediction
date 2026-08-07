@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="House price prediction website based on EDA, feature engineering, and regression modeling."
+    />
+    <title>House Price Prediction</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="House Price Prediction home">
+        <span class="brand-mark">HP</span>
+        <span>House Price Prediction</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#predictor">Predict</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#models">Models</a>
+        <a href="#features">Features</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" role="img" aria-label="Modern house exterior"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Machine Learning Project</p>
+          <h1 id="hero-title">House Price Prediction</h1>
+          <p>
+            An interactive web presentation of a regression pipeline for predicting
+            residential sale prices from quality, area, basement, garage, and neighborhood
+            signals.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#predictor">Try estimator</a>
+            <a class="button secondary" href="#models">View model results</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-band" aria-label="Project summary">
+        <article>
+          <strong>1,460</strong>
+          <span>training rows</span>
+        </article>
+        <article>
+          <strong>79</strong>
+          <span>prediction inputs</span>
+        </article>
+        <article>
+          <strong>324</strong>
+          <span>encoded features</span>
+        </article>
+        <article>
+          <strong>0.1136</strong>
+          <span>Ridge test RMSE</span>
+        </article>
+      </section>
+
+      <section id="predictor" class="predictor-section" aria-labelledby="predictor-title">
+        <div class="section-heading">
+          <p class="eyebrow">Estimator</p>
+          <h2 id="predictor-title">Price prediction console</h2>
+          <p>
+            The live estimate uses the same project logic: area, quality, bathrooms,
+            garage, basement, pool, fireplace, and remodel age are treated as price-driving
+            signals.
+          </p>
+        </div>
+
+        <div class="predictor-shell">
+          <form class="predictor-form" id="priceForm">
+            <label>
+              Living area
+              <span class="field-row">
+                <input id="grLivArea" name="grLivArea" type="range" min="600" max="4500" step="50" value="1800" />
+                <output for="grLivArea" id="grLivAreaValue">1800 sq ft</output>
+              </span>
+            </label>
+
+            <label>
+              Overall quality
+              <span class="field-row">
+                <input id="overallQual" name="overallQual" type="range" min="1" max="10" step="1" value="6" />
+                <output for="overallQual" id="overallQualValue">6 / 10</output>
+              </span>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Full bathrooms
+                <input id="fullBath" name="fullBath" type="number" min="0" max="4" step="1" value="2" />
+              </label>
+              <label>
+                Half bathrooms
+                <input id="halfBath" name="halfBath" type="number" min="0" max="2" step="1" value="1" />
+              </label>
+              <label>
+                Garage capacity
+                <input id="garageCars" name="garageCars" type="number" min="0" max="4" step="1" value="2" />
+              </label>
+              <label>
+                Basement area
+                <input id="totalBsmtSf" name="totalBsmtSf" type="number" min="0" max="3000" step="50" value="850" />
+              </label>
+              <label>
+                Fireplaces
+                <input id="fireplaces" name="fireplaces" type="number" min="0" max="5" step="1" value="1" />
+              </label>
+              <label>
+                Pool area
+                <input id="poolArea" name="poolArea" type="number" min="0" max="1000" step="50" value="0" />
+              </label>
+              <label>
+                Year built
+                <input id="yearBuilt" name="yearBuilt" type="number" min="1800" max="2024" step="1" value="1995" />
+              </label>
+              <label>
+                Year remodeled
+                <input id="yearRemodAdd" name="yearRemodAdd" type="number" min="1800" max="2024" step="1" value="2008" />
+              </label>
+            </div>
+          </form>
+
+          <aside class="estimate-panel" aria-live="polite">
+            <p class="eyebrow">Estimated sale price</p>
+            <strong id="priceOutput">$234,000</strong>
+            <span id="confidenceText">Balanced feature profile</span>
+            <div class="meter" aria-hidden="true">
+              <span id="meterFill"></span>
+            </div>
+            <canvas id="priceCanvas" width="460" height="190" aria-label="Price contribution chart"></canvas>
+          </aside>
+        </div>
+      </section>
+
+      <section id="workflow" class="workflow-section" aria-labelledby="workflow-title">
+        <div class="section-heading">
+          <p class="eyebrow">Notebook Pipeline</p>
+          <h2 id="workflow-title">From raw data to prediction</h2>
+        </div>
+        <div class="timeline">
+          <article>
+            <span>01</span>
+            <h3>EDA</h3>
+            <p>SalePrice was positively skewed, with outliers visible in histogram, QQ, and box plots.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Null handling</h3>
+            <p>NA values were interpreted by meaning: no garage, no basement, no pool, or imputed by mode/median.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Feature engineering</h3>
+            <p>Total square footage, bathrooms, porch area, remodel age, and availability flags were added.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Training</h3>
+            <p>One-hot encoding produced 324 features, then Lasso, Ridge, and XGBoost regressors were compared.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="models" class="models-section" aria-labelledby="models-title">
+        <div class="section-heading">
+          <p class="eyebrow">Model Comparison</p>
+          <h2 id="models-title">Regression results</h2>
+        </div>
+        <div class="model-grid">
+          <article>
+            <h3>Lasso Regression</h3>
+            <dl>
+              <div><dt>Train RMSE</dt><dd>0.1741</dd></div>
+              <div><dt>Test RMSE</dt><dd>0.1562</dd></div>
+              <div><dt>Test MAE</dt><dd>0.1145</dd></div>
+            </dl>
+          </article>
+          <article class="best-model">
+            <h3>Ridge Regression</h3>
+            <dl>
+              <div><dt>Train RMSE</dt><dd>0.0861</dd></div>
+              <div><dt>Test RMSE</dt><dd>0.1136</dd></div>
+              <div><dt>Test MAE</dt><dd>0.0809</dd></div>
+            </dl>
+          </article>
+          <article>
+            <h3>XGB Regressor</h3>
+            <dl>
+              <div><dt>Train RMSE</dt><dd>0.0014</dd></div>
+              <div><dt>Test RMSE</dt><dd>0.1168</dd></div>
+              <div><dt>Test MAE</dt><dd>0.0840</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="features" class="features-section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">Feature Signals</p>
+          <h2 id="features-title">What moves the prediction</h2>
+        </div>
+        <div class="feature-board">
+          <article>
+            <span class="chip green">Quality</span>
+            <h3>OverallQual</h3>
+            <p>Higher material and finish quality showed the strongest positive relationship with sale price.</p>
+          </article>
+          <article>
+            <span class="chip blue">Area</span>
+            <h3>GrLivArea + TotalSF</h3>
+            <p>Living area and total square footage tracked price closely after removing major outliers.</p>
+          </article>
+          <article>
+            <span class="chip gold">Utility</span>
+            <h3>Bathrooms + Garage</h3>
+            <p>Bathroom count and garage capacity add practical value signals that buyers recognize quickly.</p>
+          </article>
+          <article>
+            <span class="chip coral">Condition</span>
+            <h3>YearsSinceRemodel</h3>
+            <p>Recent remodeling lowers age-related penalties and supports stronger predicted sale prices.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built from the House Price EDA and Prediction notebook.</span>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

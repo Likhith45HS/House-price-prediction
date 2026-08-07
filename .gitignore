@@ -1,0 +1,28 @@
+# Python environment folders
+.venv/
+.venv311/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
+
+# Python logs
+*.log
+
+# Backend model file can be committed if desired, but ignore if large
+# backend/models/house_price_model.pkl
